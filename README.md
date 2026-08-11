@@ -106,3 +106,17 @@ To transition this from a frontend demonstration to a production platform:
 4. **User Security:** Integrate JWT (JSON Web Tokens) or OAuth (Google/Github login protocols).
 5. **Storage System:** Add AWS S3 or Cloudinary APIs for processing file uploads and real-time avatar resizing.
 6. **Push Engine:** Setup service workers and web push managers.
+
+👨‍💻 Author
+
+Sathish P
+
+B.E. Computer Science and Engineering
+
+GitHub: @mrsathish18
+
+LinkedIn: @mrsathish18
+
+📄 License
+
+This project is created for educational and portfolio purposes.
