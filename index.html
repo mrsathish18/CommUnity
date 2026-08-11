@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CommUnity - A modern community platform for connecting with like-minded people">
+    <title>CommUnity - Community Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-theme="light">
+
+    <!-- ============================== -->
+    <!-- MOBILE TOP BAR                 -->
+    <!-- ============================== -->
+    <div class="mobile-topbar" id="mobileTopbar">
+        <button id="mobileMenuBtn" class="mobile-topbar-btn" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <div class="mobile-topbar-logo">
+            <span class="logo-icon-sm">C</span>
+            Comm<span class="text-accent">Unity</span>
+        </div>
+        <button id="mobileThemeToggle" class="mobile-topbar-btn" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars theme-icon"></i>
+        </button>
+    </div>
+
+    <!-- ============================== -->
+    <!-- SIDEBAR OVERLAY (Mobile)       -->
+    <!-- ============================== -->
+    <div id="sidebarOverlay"></div>
+
+    <!-- ============================== -->
+    <!-- MAIN APP CONTAINER             -->
+    <!-- ============================== -->
+    <div id="appContainer">
+
+        <!-- ========================== -->
+        <!-- LEFT SIDEBAR               -->
+        <!-- ========================== -->
+        <aside id="sidebar" role="navigation" aria-label="Main navigation">
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <div class="logo-icon">C</div>
+                <h1 class="logo-text">Comm<span>Unity</span></h1>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-section="home">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" data-section="communities">
+                    <i class="bi bi-people"></i>
+                    <span>Communities</span>
+                </a>
+                <a href="#" class="nav-link" data-section="messages">
+                    <i class="bi bi-chat-dots"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="#" class="nav-link" data-section="notifications">
+                    <i class="bi bi-bell"></i>
+                    <span>Notifications</span>
+                    <span id="notificationBadge" class="nav-badge">3</span>
+                </a>
+                <a href="#" class="nav-link" data-section="members">
+                    <i class="bi bi-person-lines-fill"></i>
+                    <span>Members</span>
+                </a>
+                <a href="#" class="nav-link" data-section="settings">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <button id="darkModeToggle" class="sidebar-action-btn" aria-label="Toggle dark mode">
+                    <i class="bi bi-moon-stars theme-icon"></i>
+                    <span class="theme-text">Dark Mode</span>
+                </button>
+                <div class="sidebar-user" role="button" tabindex="0" aria-label="View profile">
+                    <div class="avatar-circle avatar-sm avatar-green">A</div>
+                    <div class="sidebar-user-info">
+                        <div class="user-name">Alex Johnson</div>
+                        <div class="user-username">@alexj</div>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="sidebar-action-btn logout-btn" aria-label="Logout">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ========================== -->
+        <!-- MIDDLE PANEL               -->
+        <!-- ========================== -->
+        <section id="middlePanel" aria-label="Community list">
+            <div class="panel-header">
+                <h5><i class="bi bi-people-fill"></i> Communities</h5>
+                <div class="search-box">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" id="communitySearch" placeholder="Search communities..." aria-label="Search communities">
+                </div>
+                <button id="createCommunityBtn" class="btn-create" aria-label="Create new community">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Create</span>
+                </button>
+            </div>
+            <div id="communityList" class="community-list">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================== -->
+        <!-- RIGHT PANEL (CHAT)         -->
+        <!-- ========================== -->
+        <main id="rightPanel" aria-label="Chat section">
+
+            <!-- No Chat Selected Placeholder -->
+            <div id="noChatSelected" class="no-chat-placeholder">
+                <i class="bi bi-chat-square-dots"></i>
+                <h3>Select a Community</h3>
+                <p>Choose a community from the list to start chatting</p>
+            </div>
+
+            <!-- Chat Section (hidden initially) -->
+            <div id="chatSection" style="display:none;">
+
+                <!-- Chat Header -->
+                <header id="chatHeader">
+                    <div class="chat-header-left">
+                        <button id="chatBackBtn" class="chat-back-btn" aria-label="Back to communities">
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                        <div class="avatar-circle avatar-md avatar-purple" id="chatHeaderAvatar">💻</div>
+                        <div class="chat-header-info">
+                            <h6 id="chatCommunityName">Community Name</h6>
+                            <small id="chatMemberCount">0 members • 0 online</small>
+                        </div>
+                    </div>
+                    <div class="chat-header-actions">
+                        <button id="chatSearchBtn" class="chat-action-btn" aria-label="Search messages">
+                            <i class="bi bi-search"></i>
+                        </button>
+                        <button id="communityInfoBtn" class="chat-action-btn" aria-label="Community info">
+                            <i class="bi bi-info-circle"></i>
+                        </button>
+                        <div class="dropdown">
+                            <button id="chatMoreBtn" class="chat-action-btn" data-bs-toggle="dropdown" aria-label="More options" aria-expanded="false">
+                                <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="showToast('Community muted 🔇')"><i class="bi bi-bell-slash me-2"></i>Mute</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="showToast('Community pinned 📌')"><i class="bi bi-pin me-2"></i>Pin</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="showToast('Report submitted')"><i class="bi bi-flag me-2"></i>Report</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Chat Messages -->
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Emoji Picker -->
+                <div id="emojiPicker" class="emoji-picker">
+                    <button class="emoji-item" onclick="insertEmoji('😀')">😀</button>
+                    <button class="emoji-item" onclick="insertEmoji('😂')">😂</button>
+                    <button class="emoji-item" onclick="insertEmoji('❤️')">❤️</button>
+                    <button class="emoji-item" onclick="insertEmoji('👍')">👍</button>
+                    <button class="emoji-item" onclick="insertEmoji('🎉')">🎉</button>
+                    <button class="emoji-item" onclick="insertEmoji('🔥')">🔥</button>
+                    <button class="emoji-item" onclick="insertEmoji('💯')">💯</button>
+                    <button class="emoji-item" onclick="insertEmoji('🤔')">🤔</button>
+                    <button class="emoji-item" onclick="insertEmoji('👏')">👏</button>
+                    <button class="emoji-item" onclick="insertEmoji('🙌')">🙌</button>
+                    <button class="emoji-item" onclick="insertEmoji('✨')">✨</button>
+                    <button class="emoji-item" onclick="insertEmoji('💪')">💪</button>
+                    <button class="emoji-item" onclick="insertEmoji('😎')">😎</button>
+                    <button class="emoji-item" onclick="insertEmoji('🚀')">🚀</button>
+                    <button class="emoji-item" onclick="insertEmoji('💡')">💡</button>
+                    <button class="emoji-item" onclick="insertEmoji('☕')">☕</button>
+                    <button class="emoji-item" onclick="insertEmoji('🎨')">🎨</button>
+                    <button class="emoji-item" onclick="insertEmoji('📚')">📚</button>
+                </div>
+
+                <!-- Chat Input -->
+                <div id="chatInputArea" class="chat-input-area">
+                    <button id="emojiBtn" class="input-action-btn" aria-label="Open emoji picker">
+                        <i class="bi bi-emoji-smile"></i>
+                    </button>
+                    <button id="attachBtn" class="input-action-btn" aria-label="Attach file">
+                        <i class="bi bi-paperclip"></i>
+                    </button>
+                    <input type="text" id="messageInput" placeholder="Type a message..." aria-label="Type a message">
+                    <button id="sendBtn" class="send-btn" aria-label="Send message">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================== -->
+    <!-- COMMUNITY INFO OFFCANVAS       -->
+    <!-- ============================== -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="communityInfoOffcanvas" aria-labelledby="communityInfoTitle">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="communityInfoTitle">Community Info</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="info-header">
+                <div class="avatar-circle avatar-xl avatar-purple" id="infoCommunityAvatar">💻</div>
+                <h4 id="infoCommunityName">Community Name</h4>
+                <p id="infoCommunityDesc">Community description</p>
+            </div>
+            <div class="info-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="infoCommunityMembers">0</div>
+                    <div class="stat-label">Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="infoCommunityOnline">0</div>
+                    <div class="stat-label">Online</div>
+                </div>
+            </div>
+            <div class="info-section">
+                <h6><i class="bi bi-calendar3"></i> Created</h6>
+                <p id="infoCommunityCreated">January 2024</p>
+            </div>
+            <div class="info-section">
+                <h6><i class="bi bi-shield-check"></i> Community Rules</h6>
+                <ol id="infoCommunityRules" class="rules-list">
+                    <!-- Populated by JavaScript -->
+                </ol>
+            </div>
+            <div class="info-actions">
+                <button id="joinCommunityBtn" class="btn btn-primary w-100">
+                    <i class="bi bi-plus-circle me-2"></i>Join Community
+                </button>
+                <button id="leaveCommunityBtn" class="btn btn-outline-danger w-100" style="display:none;">
+                    <i class="bi bi-box-arrow-right me-2"></i>Leave Community
+                </button>
+                <button id="inviteMembersBtn" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-person-plus me-2"></i>Invite Members
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- MEMBERS OFFCANVAS              -->
+    <!-- ============================== -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="membersOffcanvas" aria-labelledby="membersTitle">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="membersTitle">Members</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="search-box mb-3">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" id="memberSearch" placeholder="Search members..." aria-label="Search members">
+            </div>
+            <div id="membersList">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- NOTIFICATIONS OFFCANVAS        -->
+    <!-- ============================== -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="notificationsOffcanvas" aria-labelledby="notificationsTitle">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="notificationsTitle">Notifications</h5>
+            <button id="markAllReadBtn" class="btn btn-sm btn-outline-primary ms-auto me-2">Mark all read</button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div id="notificationsList" class="notifications-list">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- PROFILE MODAL                  -->
+    <!-- ============================== -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="profileModalTitle">My Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Profile View -->
+                    <div id="profileView">
+                        <div class="profile-header">
+                            <div class="avatar-circle avatar-xl avatar-green" id="profileAvatar">A</div>
+                            <h4 id="profileName">Alex Johnson</h4>
+                            <span class="profile-username" id="profileUsername">@alexj</span>
+                            <p class="profile-bio" id="profileBio">Full-stack developer | Open source enthusiast</p>
+                        </div>
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <i class="bi bi-envelope"></i>
+                                <div>
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value" id="profileEmail">alex.johnson@email.com</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="bi bi-calendar3"></i>
+                                <div>
+                                    <div class="detail-label">Joined</div>
+                                    <div class="detail-value" id="profileJoined">January 2024</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-communities">
+                            <h6>Communities Joined</h6>
+                            <div id="profileCommunities">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <button id="editProfileBtn" class="btn btn-primary w-100 mt-3">
+                            <i class="bi bi-pencil me-2"></i>Edit Profile
+                        </button>
+                    </div>
+                    <!-- Profile Edit -->
+                    <div id="profileEdit" style="display:none;">
+                        <div class="mb-3">
+                            <label for="editName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="editName" placeholder="Your name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editUsername" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="editUsername" placeholder="@username">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editBio" class="form-label">Bio</label>
+                            <textarea class="form-control" id="editBio" rows="3" placeholder="Tell us about yourself"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="editEmail" placeholder="your@email.com">
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button id="saveProfileBtn" class="btn btn-primary flex-fill">
+                                <i class="bi bi-check-lg me-1"></i>Save
+                            </button>
+                            <button id="cancelEditBtn" class="btn btn-outline-secondary flex-fill">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- CREATE COMMUNITY MODAL         -->
+    <!-- ============================== -->
+    <div class="modal fade" id="createCommunityModal" tabindex="-1" aria-labelledby="createCommunityTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createCommunityTitle">Create Community</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="newCommunityName" class="form-label">Community Name</label>
+                        <input type="text" class="form-control" id="newCommunityName" placeholder="Enter community name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="newCommunityDesc" class="form-label">Description</label>
+                        <textarea class="form-control" id="newCommunityDesc" rows="3" placeholder="What is this community about?"></textarea>
+                    </div>
+                    <button id="submitCommunityBtn" class="btn btn-primary w-100">
+                        <i class="bi bi-plus-circle me-2"></i>Create Community
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- SETTINGS MODAL                 -->
+    <!-- ============================== -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="settingsTitle"><i class="bi bi-gear me-2"></i>Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <h6>Appearance</h6>
+                        <div class="settings-item">
+                            <div>
+                                <div class="settings-label">Dark Mode</div>
+                                <div class="settings-desc">Switch between light and dark themes</div>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="settingsThemeToggle">
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="settings-section">
+                        <h6>Notifications</h6>
+                        <div class="settings-item">
+                            <div>
+                                <div class="settings-label">Push Notifications</div>
+                                <div class="settings-desc">Receive push notifications for new messages</div>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" checked>
+                            </div>
+                        </div>
+                        <div class="settings-item">
+                            <div>
+                                <div class="settings-label">Sound Alerts</div>
+                                <div class="settings-desc">Play sound for new messages</div>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" checked>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="settings-section">
+                        <h6>About</h6>
+                        <p class="text-muted small">CommUnity v1.0.0<br>A modern community platform</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- TOAST CONTAINER                -->
+    <!-- ============================== -->
+    <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;">
+        <div id="actionToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">Action completed</div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- SCRIPTS                        -->
+    <!-- ============================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
